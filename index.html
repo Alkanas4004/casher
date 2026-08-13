@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>كاشير البقالة الاحترافي - Grocery POS Pro Max</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0d1f14">
+<meta name="description" content="نظام كاشير احترافي متكامل لإدارة محلات البقالة والسوبر ماركت - يدعم الموبايل والكمبيوتر">
+<meta name="keywords" content="كاشير, بقالة, سوبر ماركت, نقاط بيع, POS, مخزون, مبيعات">
+<meta name="author" content="Grocery POS Pro">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="كاشير البقالة">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900;1000&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ========== SPLASH SCREEN ========== -->
+<div class="splash-screen" id="splashScreen">
+  <div class="splash-background">
+    <div class="splash-shape shape1"></div>
+    <div class="splash-shape shape2"></div>
+    <div class="splash-shape shape3"></div>
+    <div class="splash-shape shape4"></div>
+    <div class="splash-shape shape5"></div>
+  </div>
+  <div class="splash-content">
+    <div class="splash-logo-wrapper">
+      <div class="splash-logo-ring"></div>
+      <div class="splash-logo">
+        <i class="fas fa-shopping-cart"></i>
+      </div>
+    </div>
+    <h1 class="splash-title animate__animated animate__fadeInUp">كاشير البقالة</h1>
+    <p class="splash-subtitle animate__animated animate__fadeInUp animate__delay-1s">نظام إدارة المبيعات والمخزون الاحترافي</p>
+    <div class="splash-features">
+      <span class="splash-feature"><i class="fas fa-check-circle"></i> سريع</span>
+      <span class="splash-feature"><i class="fas fa-check-circle"></i> آمن</span>
+      <span class="splash-feature"><i class="fas fa-check-circle"></i> متكامل</span>
+    </div>
+    <div class="splash-loader">
+      <div class="loader-bar"></div>
+    </div>
+    <p class="splash-version">الإصدار 2.0.1</p>
+  </div>
+</div>
+
+<!-- ========== LOGIN SCREEN ========== -->
+<div class="login-screen" id="loginScreen" style="display:none;">
+  <div class="login-background">
+    <div class="bg-shape bg-shape-1"></div>
+    <div class="bg-shape bg-shape-2"></div>
+    <div class="bg-shape bg-shape-3"></div>
+    <div class="bg-shape bg-shape-4"></div>
+    <div class="bg-grid"></div>
+  </div>
+  <div class="login-container">
+    <div class="login-box animate__animated animate__fadeInUp">
+      <div class="login-header">
+        <div class="login-logo-wrapper">
+          <div class="login-logo">
+            <i class="fas fa-store"></i>
+          </div>
+          <div class="login-logo-badge">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+        </div>
+        <h1>كاشير البقالة</h1>
+        <p class="login-welcome">مرحبًا بعودتك! 👋</p>
+        <p class="login-subtitle">قم بتسجيل الدخول للمتابعة</p>
+      </div>
+      <form id="loginForm" class="login-form">
+        <div class="input-group">
+          <label><i class="fas fa-user"></i> اسم المستخدم أو البريد</label>
+          <div class="input-wrapper">
+            <input type="text" id="loginUsername" placeholder="أدخل اسم المستخدم" required autocomplete="username">
+            <span class="input-icon"><i class="fas fa-user-circle"></i></span>
+            <span class="input-focus-border"></span>
+          </div>
+        </div>
+        <div class="input-group">
+          <label><i class="fas fa-lock"></i> كلمة المرور</label>
+          <div class="input-wrapper">
+            <input type="password" id="loginPassword" placeholder="أدخل كلمة المرور" required autocomplete="current-password">
+            <span class="input-icon toggle-password" id="togglePassword"><i class="fas fa-eye"></i></span>
+            <span class="input-focus-border"></span>
+          </div>
+        </div>
+        <div class="login-options">
+          <label class="remember-me">
+            <input type="checkbox" id="rememberMe">
+            <span>تذكرني</span>
+          </label>
+          <a href="#" class="forgot-password" id="forgotPassword">نسيت كلمة المرور؟</a>
+        </div>
+        <button type="submit" class="login-btn" id="loginBtn">
+          <span class="btn-text">تسجيل الدخول</span>
+          <span class="btn-loader" style="display:none;"><i class="fas fa-spinner fa-spin"></i></span>
+        </button>
+        <div class="login-error" id="loginError"></div>
+      </form>
+      <div class="login-footer">
+        <div class="security-badges">
+          <span><i class="fas fa-shield-alt"></i> تشفير كامل</span>
+          <span><i class="fas fa-lock"></i> حماية عالية</span>
+          <span><i class="fas fa-fingerprint"></i> تحقق ثنائي</span>
+        </div>
+        <p>© 2024 كاشير البقالة - جميع الحقوق محفوظة</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== MAIN APP ========== -->
+<div class="main-app" id="mainApp" style="display:none;">
+  
+  <!-- ===== TOP NAVIGATION BAR ===== -->
+  <nav class="topnav" id="topnav">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <div class="brand-icon-wrapper">
+          <div class="brand-icon">
+            <i class="fas fa-shopping-cart"></i>
+          </div>
+          <span class="brand-status-dot"></span>
+        </div>
+        <div class="brand-info">
+          <span class="brand-name">كاشير البقالة</span>
+          <span class="brand-role" id="userRoleDisplay">
+            <i class="fas fa-user"></i> مستخدم
+          </span>
+        </div>
+      </div>
+      <button class="menu-toggle" id="menuToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <button class="nav-btn active" data-view="cashier">
+          <i class="fas fa-cash-register"></i>
+          <span>الكاشير</span>
+          <span class="nav-indicator"></span>
+        </button>
+        <button class="nav-btn" data-view="inventory">
+          <i class="fas fa-boxes"></i>
+          <span>المخزون</span>
+          <span class="badge" id="inventoryBadge" style="display:none;">0</span>
+          <span class="nav-indicator"></span>
+        </button>
+        <button class="nav-btn" data-view="reports">
+          <i class="fas fa-chart-bar"></i>
+          <span>التقارير</span>
+          <span class="nav-indicator"></span>
+        </button>
+        <button class="nav-btn" data-view="customers">
+          <i class="fas fa-users"></i>
+          <span>العملاء</span>
+          <span class="nav-indicator"></span>
+        </button>
+        <button class="nav-btn" data-view="suppliers">
+          <i class="fas fa-truck"></i>
+          <span>الموردين</span>
+          <span class="nav-indicator"></span>
+        </button>
+        <button class="nav-btn" data-view="expenses">
+          <i class="fas fa-wallet"></i>
+          <span>المصروفات</span>
+          <span class="nav-indicator"></span>
+        </button>
+        <button class="nav-btn" data-view="returns">
+          <i class="fas fa-undo"></i>
+          <span>المرتجعات</span>
+          <span class="nav-indicator"></span>
+        </button>
+        <button class="nav-btn" data-view="profile">
+          <i class="fas fa-user-circle"></i>
+          <span>الملف الشخصي</span>
+          <span class="nav-indicator"></span>
+        </button>
+        <button class="nav-btn admin-only" data-view="admin" style="display:none;">
+          <i class="fas fa-cog"></i>
+          <span>الإدارة</span>
+          <span class="nav-indicator"></span>
+        </button>
+        <button class="nav-btn" id="adminLoginBtn">
+          <i class="fas fa-user-shield"></i>
+          <span>دخول الأدمن</span>
+        </button>
+        <button class="nav-btn" id="adminLoginBtn">
+  <i class="fas fa-user-shield"></i>
+  <span>دخول الأدمن</span>
+</button>
+        <button class="logout-btn" id="logoutBtn">
+          <i class="fas fa-sign-out-alt"></i>
+          <span>خروج</span>
+        </button>
+      </div>  </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== NOTIFICATION CONTAINER ===== -->
+  <div class="notification-container" id="notificationContainer"></div>
+
+  <!-- ===== CASHIER VIEW ===== -->
+  <div class="view active" id="view-cashier">
+    <div class="cashier-layout">
+      <!-- Products Panel -->
+      <div class="products-panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <h2><i class="fas fa-shopping-basket"></i> المنتجات</h2>
+            <span class="product-count" id="productCount">0 منتج</span>
+          </div>
+          <div class="panel-actions">
+            <button class="icon-btn" id="refreshProducts" title="تحديث المنتجات">
+              <i class="fas fa-sync-alt"></i>
+            </button>
+            <button class="icon-btn" id="scanBarcode" title="مسح باركود">
+              <i class="fas fa-barcode"></i>
+            </button>
+            <button class="icon-btn" id="gridViewBtn" title="عرض شبكي">
+              <i class="fas fa-th-large"></i>
+            </button>
+            <button class="icon-btn" id="listViewBtn" title="عرض قائمة">
+              <i class="fas fa-list"></i>
+            </button>
+          </div>
+        </div>
+        <div class="search-section">
+          <div class="search-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="ابحث بالاسم أو الكود أو الباركود...">
+            <button class="clear-search" id="clearSearch" style="display:none;">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          <button class="voice-search-btn" id="voiceSearchBtn" title="بحث صوتي">
+            <i class="fas fa-microphone"></i>
+          </button>
+        </div>
+        <div class="categories-section">
+          <div class="cat-chips" id="catChips"></div>
+        </div>
+        <div class="products-grid-container" id="productsGridContainer">
+          <div class="product-grid" id="productGrid">
+            <div class="loading-products">
+              <div class="loading-spinner"></div>
+              <p>جاري تحميل المنتجات...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cart Panel -->
+      <div class="cart-panel">
+        <div class="cart-header">
+          <div class="cart-title">
+            <h2><i class="fas fa-shopping-cart"></i> الفاتورة</h2>
+            <span class="invoice-number" id="invoiceNumber">فاتورة #001</span>
+          </div>
+          <button class="new-invoice-btn" id="newInvoiceBtn">
+            <i class="fas fa-file"></i> فاتورة جديدة
+          </button>
+        </div>
+        <div class="customer-section">
+          <div class="customer-input">
+            <i class="fas fa-user"></i>
+            <input type="text" id="customerName" placeholder="اسم العميل (اختياري)">
+          </div>
+          <div class="customer-input">
+            <i class="fas fa-phone"></i>
+            <input type="tel" id="customerPhone" placeholder="رقم الهاتف (اختياري)">
+          </div>
+        </div>
+        <div class="cart-items" id="cartList">
+          <div class="empty-cart">
+            <div class="empty-cart-icon">
+              <i class="fas fa-cart-plus"></i>
+            </div>
+            <p>السلة فارغة</p>
+            <span>اختر منتجات من القائمة لإضافتها للفاتورة</span>
+          </div>
+        </div>
+        <div class="cart-summary">
+          <div class="summary-row">
+            <span><i class="fas fa-boxes"></i> عدد المنتجات</span>
+            <span id="cartCount">0</span>
+          </div>
+          <div class="summary-row">
+            <span><i class="fas fa-calculator"></i> الإجمالي الفرعي</span>
+            <span id="subtotalDisplay">0.00 ج.م</span>
+          </div>
+          <div class="summary-row discount-row">
+            <span><i class="fas fa-percent"></i> الخصم</span>
+            <div class="discount-input">
+              <input type="number" id="discountInput" placeholder="0" min="0" step="0.25">
+              <span>ج.م</span>
+            </div>
+          </div>
+          <div class="summary-row total-row">
+            <span><i class="fas fa-money-bill"></i> الإجمالي الكلي</span>
+            <span id="totalDisplay">0.00 ج.م</span>
+          </div>
+        </div>
+        <div class="payment-section">
+          <label class="payment-label">طريقة الدفع</label>
+          <div class="payment-methods">
+            <button class="pay-method active" data-method="cash">
+              <i class="fas fa-money-bill-wave"></i>
+              <span>كاش</span>
+            </button>
+            <button class="pay-method" data-method="card">
+              <i class="fas fa-credit-card"></i>
+              <span>بطاقة</span>
+            </button>
+            <button class="pay-method" data-method="wallet">
+              <i class="fas fa-mobile-alt"></i>
+              <span>محفظة إلكترونية</span>
+            </button>
+            <button class="pay-method" data-method="credit">
+              <i class="fas fa-handshake"></i>
+              <span>آجل</span>
+            </button>
+          </div>
+          <div class="paid-section">
+            <label>المبلغ المدفوع</label>
+            <input type="number" id="paidInput" placeholder="0.00" min="0" step="0.25">
+          </div>
+          <div class="change-section">
+            <span>الباقي للعميل</span>
+            <span id="changeDisplay">0.00 ج.م</span>
+          </div>
+          <button class="checkout-btn" id="checkoutBtn" disabled>
+            <i class="fas fa-print"></i>
+            <span>إتمام البيع وطباعة الفاتورة</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== INVENTORY VIEW ===== -->
+  <div class="view" id="view-inventory">
+    <div class="page-header">
+      <div class="page-title">
+        <h1><i class="fas fa-boxes"></i> إدارة المخزون</h1>
+        <p>إدارة المنتجات والأصناف والمخزون</p>
+      </div>
+      <div class="header-actions">
+        <button class="export-inventory-btn" id="exportInventoryBtn">
+          <i class="fas fa-file-export"></i> تصدير
+        </button>
+        <button class="add-product-btn" id="addProductBtn">
+          <i class="fas fa-plus"></i> إضافة منتج
+        </button>
+      </div>
+    </div>
+    <div class="inventory-stats">
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-box"></i></div>
+        <div class="stat-info">
+          <span>إجمالي المنتجات</span>
+          <h3 id="totalProducts">0</h3>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon warning"><i class="fas fa-exclamation-triangle"></i></div>
+        <div class="stat-info">
+          <span>منتجات منخفضة</span>
+          <h3 id="lowStockProducts">0</h3>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon danger"><i class="fas fa-ban"></i></div>
+        <div class="stat-info">
+          <span>منتجات نفذت</span>
+          <h3 id="outOfStockProducts">0</h3>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon success"><i class="fas fa-dollar-sign"></i></div>
+        <div class="stat-info">
+          <span>قيمة المخزون</span>
+          <h3 id="inventoryValue">0.00 ج.م</h3>
+        </div>
+      </div>
+    </div>
+    <div class="inventory-filters">
+      <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" id="inventorySearch" placeholder="بحث في المخزون...">
+      </div>
+      <select id="inventoryCategoryFilter">
+        <option value="">كل الفئات</option>
+      </select>
+      <select id="inventoryStatusFilter">
+        <option value="">كل الحالات</option>
+        <option value="available">متوفر</option>
+        <option value="low">منخفض</option>
+        <option value="out">نفذ</option>
+      </select>
+    </div>
+    <div class="inventory-table-container">
+      <table class="inventory-table">
+        <thead>
+          <tr>
+            <th>الصورة</th>
+            <th>المنتج</th>
+            <th>الكود</th>
+            <th>الباركود</th>
+            <th>الفئة</th>
+            <th>السعر</th>
+            <th>الكمية</th>
+            <th>الحالة</th>
+            <th>إجراءات</th>
+          </tr>
+        </thead>
+        <tbody id="inventoryTableBody">
+          <tr class="loading-row">
+            <td colspan="9">
+              <i class="fas fa-spinner fa-spin"></i>
+              <p>جاري تحميل المخزون...</p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===== REPORTS VIEW ===== -->
+  <div class="view" id="view-reports">
+    <div class="page-header">
+      <div class="page-title">
+        <h1><i class="fas fa-chart-bar"></i> التقارير</h1>
+        <p>تقارير المبيعات والإحصائيات</p>
+      </div>
+      <div class="header-actions">
+        <button class="export-btn" id="exportReportBtn">
+          <i class="fas fa-download"></i> تصدير PDF
+        </button>
+      </div>
+    </div>
+    <div class="reports-stats">
+      <div class="report-card">
+        <div class="report-icon"><i class="fas fa-receipt"></i></div>
+        <div class="report-info">
+          <span>عدد الفواتير</span>
+          <h3 id="reportInvoices">0</h3>
+        </div>
+      </div>
+      <div class="report-card">
+        <div class="report-icon success"><i class="fas fa-money-bill"></i></div>
+        <div class="report-info">
+          <span>إجمالي المبيعات</span>
+          <h3 id="reportTotal">0.00 ج.م</h3>
+        </div>
+      </div>
+      <div class="report-card">
+        <div class="report-icon info"><i class="fas fa-trophy"></i></div>
+        <div class="report-info">
+          <span>الأكثر مبيعًا</span>
+          <h3 id="reportTopProduct">—</h3>
+        </div>
+      </div>
+      <div class="report-card">
+        <div class="report-icon warning"><i class="fas fa-chart-line"></i></div>
+        <div class="report-info">
+          <span>متوسط الفاتورة</span>
+          <h3 id="reportAverage">0.00 ج.م</h3>
+        </div>
+      </div>
+    </div>
+    <div class="filters-section">
+      <div class="filter-group">
+        <label>من تاريخ</label>
+        <input type="date" id="fromDate">
+      </div>
+      <div class="filter-group">
+        <label>إلى تاريخ</label>
+        <input type="date" id="toDate">
+      </div>
+      <div class="filter-group">
+        <label>طريقة الدفع</label>
+        <select id="paymentFilter">
+          <option value="">كل الطرق</option>
+          <option value="cash">كاش</option>
+          <option value="card">بطاقة</option>
+          <option value="wallet">محفظة</option>
+          <option value="credit">آجل</option>
+        </select>
+      </div>
+      <button class="filter-btn" id="applyFilterBtn">
+        <i class="fas fa-filter"></i> تطبيق
+      </button>
+      <button class="reset-btn" id="resetFilterBtn">
+        <i class="fas fa-undo"></i> عرض الكل
+      </button>
+    </div>
+    <div class="reports-table-container">
+      <table class="reports-table">
+        <thead>
+          <tr>
+            <th>رقم الفاتورة</th>
+            <th>التاريخ</th>
+            <th>العميل</th>
+            <th>عدد العناصر</th>
+            <th>الإجمالي</th>
+            <th>طريقة الدفع</th>
+            <th>إجراءات</th>
+          </tr>
+        </thead>
+        <tbody id="reportsTableBody">
+          <tr class="loading-row">
+            <td colspan="7">
+              <i class="fas fa-spinner fa-spin"></i>
+              <p>جاري تحميل التقارير...</p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===== CUSTOMERS VIEW ===== -->
+  <div class="view" id="view-customers">
+    <div class="page-header">
+      <div class="page-title">
+        <h1><i class="fas fa-users"></i> العملاء</h1>
+        <p>إدارة العملاء وبياناتهم</p>
+      </div>
+      <button class="add-btn" id="addCustomerBtn">
+        <i class="fas fa-user-plus"></i> إضافة عميل
+      </button>
+    </div>
+    <div class="customers-stats">
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-users"></i></div>
+        <div class="stat-info">
+          <span>إجمالي العملاء</span>
+          <h3 id="totalCustomers">0</h3>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon success"><i class="fas fa-user-check"></i></div>
+        <div class="stat-info">
+          <span>عملاء نشطين</span>
+          <h3 id="activeCustomers">0</h3>
+        </div>
+      </div>
+    </div>
+    <div class="customers-table-container">
+      <table class="customers-table">
+        <thead>
+          <tr>
+            <th>الاسم</th>
+            <th>الهاتف</th>
+            <th>البريد</th>
+            <th>إجمالي المشتريات</th>
+            <th>عدد الفواتير</th>
+            <th>آخر زيارة</th>
+            <th>إجراءات</th>
+          </tr>
+        </thead>
+        <tbody id="customersTableBody">
+          <tr class="loading-row">
+            <td colspan="7">
+              <i class="fas fa-spinner fa-spin"></i>
+              <p>جاري تحميل العملاء...</p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===== SUPPLIERS VIEW ===== -->
+  <div class="view" id="view-suppliers">
+    <div class="page-header">
+      <div class="page-title">
+        <h1><i class="fas fa-truck"></i> الموردين</h1>
+        <p>إدارة الموردين والتوريدات</p>
+      </div>
+      <button class="add-btn" id="addSupplierBtn">
+        <i class="fas fa-plus"></i> إضافة مورد
+      </button>
+    </div>
+    <div class="suppliers-table-container">
+      <table class="suppliers-table">
+        <thead>
+          <tr>
+            <th>الاسم</th>
+            <th>الهاتف</th>
+            <th>البريد</th>
+            <th>العنوان</th>
+            <th>عدد المنتجات</th>
+            <th>إجمالي التوريدات</th>
+            <th>إجراءات</th>
+          </tr>
+        </thead>
+        <tbody id="suppliersTableBody">
+          <tr class="loading-row">
+            <td colspan="7">
+              <i class="fas fa-spinner fa-spin"></i>
+              <p>جاري تحميل الموردين...</p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===== EXPENSES VIEW ===== -->
+  <div class="view" id="view-expenses">
+    <div class="page-header">
+      <div class="page-title">
+        <h1><i class="fas fa-wallet"></i> المصروفات</h1>
+        <p>إدارة مصروفات المتجر</p>
+      </div>
+      <button class="add-btn" id="addExpenseBtn">
+        <i class="fas fa-plus"></i> إضافة مصروف
+      </button>
+    </div>
+    <div class="expenses-stats">
+      <div class="stat-card">
+        <div class="stat-icon danger"><i class="fas fa-money-bill"></i></div>
+        <div class="stat-info">
+          <span>إجمالي المصروفات</span>
+          <h3 id="totalExpenses">0.00 ج.م</h3>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon warning"><i class="fas fa-calendar"></i></div>
+        <div class="stat-info">
+          <span>مصروفات هذا الشهر</span>
+          <h3 id="monthlyExpenses">0.00 ج.م</h3>
+        </div>
+      </div>
+    </div>
+    <div class="expenses-table-container">
+      <table class="expenses-table">
+        <thead>
+          <tr>
+            <th>الوصف</th>
+            <th>الفئة</th>
+            <th>المبلغ</th>
+            <th>التاريخ</th>
+            <th>إجراءات</th>
+          </tr>
+        </thead>
+        <tbody id="expensesTableBody">
+          <tr class="loading-row">
+            <td colspan="5">
+              <i class="fas fa-spinner fa-spin"></i>
+              <p>جاري تحميل المصروفات...</p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===== RETURNS VIEW ===== -->
+  <div class="view" id="view-returns">
+    <div class="page-header">
+      <div class="page-title">
+        <h1><i class="fas fa-undo"></i> المرتجعات</h1>
+        <p>إدارة مرتجعات المبيعات</p>
+      </div>
+    </div>
+    <div class="returns-table-container">
+      <table class="returns-table">
+        <thead>
+          <tr>
+            <th>رقم الفاتورة</th>
+            <th>التاريخ</th>
+            <th>العميل</th>
+            <th>المنتجات المرتجعة</th>
+            <th>المبلغ</th>
+            <th>السبب</th>
+            <th>إجراءات</th>
+          </tr>
+        </thead>
+        <tbody id="returnsTableBody">
+          <tr class="loading-row">
+            <td colspan="7">
+              <i class="fas fa-spinner fa-spin"></i>
+              <p>جاري تحميل المرتجعات...</p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===== PROFILE VIEW ===== -->
+  <div class="view" id="view-profile">
+    <div class="page-header">
+      <div class="page-title">
+        <h1><i class="fas fa-user-circle"></i> الملف الشخصي</h1>
+        <p>بيانات المستخدم الحالي</p>
+      </div>
+    </div>
+    <div class="profile-container">
+      <div class="profile-card">
+        <div class="profile-avatar" id="profileAvatar">
+          <i class="fas fa-user"></i>
+        </div>
+        <h2 id="profileName">اسم المستخدم</h2>
+        <span class="profile-role" id="profileRole">مستخدم</span>
+        <div class="profile-details">
+          <div class="detail-item">
+            <i class="fas fa-envelope"></i>
+            <span id="profileEmail">—</span>
+          </div>
+          <div class="detail-item">
+            <i class="fas fa-calendar"></i>
+            <span id="profileDate">—</span>
+          </div>
+          <div class="detail-item">
+            <i class="fas fa-clock"></i>
+            <span id="profileLastLogin">—</span>
+          </div>
+        </div>
+      </div>
+      <div class="profile-form-container">
+        <h3>تعديل البيانات الشخصية</h3>
+        <form id="profileForm">
+          <div class="form-group">
+            <label>الاسم الكامل</label>
+            <input type="text" id="profileFullName" placeholder="أدخل الاسم الكامل">
+          </div>
+          <div class="form-group">
+            <label>رقم الهاتف</label>
+            <input type="tel" id="profilePhone" placeholder="أدخل رقم الهاتف">
+          </div>
+          <div class="form-group">
+            <label>العنوان</label>
+            <input type="text" id="profileAddress" placeholder="أدخل العنوان">
+          </div>
+          <div class="form-group">
+            <label>تغيير كلمة المرور</label>
+            <input type="password" id="profileNewPassword" placeholder="كلمة المرور الجديدة">
+          </div>
+          <button type="submit" class="save-profile-btn">
+            <i class="fas fa-save"></i> حفظ التغييرات
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ADMIN VIEW ===== -->
+  <div class="view" id="view-admin">
+    <div class="page-header">
+      <div class="page-title">
+        <h1><i class="fas fa-cog"></i> لوحة الإدارة</h1>
+        <p>إدارة النظام والمستخدمين والإعدادات</p>
+      </div>
+    </div>
+    <div class="admin-tabs">
+      <button class="admin-tab active" data-tab="users">
+        <i class="fas fa-users"></i> المستخدمين
+      </button>
+      <button class="admin-tab" data-tab="settings">
+        <i class="fas fa-sliders-h"></i> الإعدادات
+      </button>
+      <button class="admin-tab" data-tab="notifications">
+        <i class="fas fa-bell"></i> الإشعارات
+      </button>
+      <button class="admin-tab" data-tab="backup">
+        <i class="fas fa-database"></i> النسخ الاحتياطي
+      </button>
+    </div>
+    <div class="admin-content">
+      <!-- Users Management -->
+      <div class="admin-panel active" id="admin-users">
+        <div class="admin-panel-header">
+          <h3>إدارة المستخدمين</h3>
+          <button class="add-user-btn" id="addUserBtn">
+            <i class="fas fa-user-plus"></i> إضافة مستخدم
+          </button>
+        </div>
+        <div class="users-table-container">
+          <table class="users-table">
+            <thead>
+              <tr>
+                <th>المستخدم</th>
+                <th>البريد</th>
+                <th>الدور</th>
+                <th>الحالة</th>
+                <th>آخر تسجيل</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody">
+              <tr class="loading-row">
+                <td colspan="6">
+                  <i class="fas fa-spinner fa-spin"></i>
+                  <p>جاري تحميل المستخدمين...</p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <!-- Store Settings -->
+      <div class="admin-panel" id="admin-settings">
+        <h3>إعدادات المتجر</h3>
+        <form id="storeSettingsForm">
+          <div class="form-section">
+            <h4>معلومات المتجر</h4>
+            <div class="form-row">
+              <div class="form-group">
+                <label>اسم المتجر</label>
+                <input type="text" id="storeName" placeholder="اسم المتجر">
+              </div>
+              <div class="form-group">
+                <label>رقم الهاتف</label>
+                <input type="tel" id="storePhone" placeholder="رقم الهاتف">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>العنوان</label>
+              <input type="text" id="storeAddress" placeholder="عنوان المتجر">
+            </div>
+            <div class="form-group">
+              <label>الموقع (رابط خرائط جوجل)</label>
+              <input type="url" id="storeLocation" placeholder="https://maps.google.com/...">
+            </div>
+            <div class="form-group">
+              <label>وصف المتجر</label>
+              <textarea id="storeDescription" rows="4" placeholder="وصف المتجر"></textarea>
+            </div>
+          </div>
+          <div class="form-section">
+            <h4>معلومات المالك</h4>
+            <div class="form-row">
+              <div class="form-group">
+                <label>اسم المالك</label>
+                <input type="text" id="ownerName" placeholder="اسم المالك">
+              </div>
+              <div class="form-group">
+                <label>سن المالك</label>
+                <input type="number" id="ownerAge" placeholder="السن">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>رقم الهاتف</label>
+                <input type="tel" id="ownerPhone" placeholder="رقم الهاتف">
+              </div>
+              <div class="form-group">
+                <label>البريد الإلكتروني</label>
+                <input type="email" id="ownerEmail" placeholder="البريد الإلكتروني">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>نبذة عن المالك</label>
+              <textarea id="ownerBio" rows="3" placeholder="نبذة مختصرة"></textarea>
+            </div>
+          </div>
+          <button type="submit" class="save-btn">
+            <i class="fas fa-save"></i> حفظ الإعدادات
+          </button>
+        </form>
+      </div>
+      <!-- Notifications Log -->
+      <div class="admin-panel" id="admin-notifications">
+        <h3>سجل الإشعارات</h3>
+        <div class="notifications-list" id="notificationsList">
+          <div class="loading-row">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>جاري تحميل الإشعارات...</p>
+          </div>
+        </div>
+      </div>
+      <!-- Backup & Restore -->
+      <div class="admin-panel" id="admin-backup">
+        <h3>النسخ الاحتياطي والاستعادة</h3>
+        <div class="backup-actions">
+          <button class="backup-btn" id="createBackupBtn">
+            <i class="fas fa-download"></i> إنشاء نسخة احتياطية
+          </button>
+          <button class="restore-btn" id="restoreBackupBtn">
+            <i class="fas fa-upload"></i> استعادة نسخة
+          </button>
+        </div>
+        <div class="backup-info">
+          <p>آخر نسخة احتياطية: <span id="lastBackupDate">—</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PRODUCT MODAL ===== -->
+<div class="modal-overlay" id="productModal">
+  <div class="modal product-modal">
+    <div class="modal-header">
+      <h3 id="modalTitle">إضافة منتج</h3>
+      <button class="modal-close" onclick="closeProductModal()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <form id="productForm">
+        <div class="product-image-upload">
+          <div class="image-preview" id="imagePreview">
+            <i class="fas fa-image"></i>
+            <span>اضغط لاختيار صورة المنتج</span>
+          </div>
+          <input type="file" id="productImage" accept="image/*" style="display:none;">
+        </div>
+        <div class="form-group">
+          <label>اسم المنتج *</label>
+          <input type="text" id="productName" placeholder="أدخل اسم المنتج" required>
+        </div>
+        <div class="form-group">
+          <label>الوصف</label>
+          <textarea id="productDescription" rows="3" placeholder="وصف تفصيلي للمنتج"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>السعر (ج.م) *</label>
+            <input type="number" id="productPrice" placeholder="0.00" min="0" step="0.25" required>
+          </div>
+          <div class="form-group">
+            <label>الكمية *</label>
+            <input type="number" id="productStock" placeholder="0" min="0" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>الكود</label>
+            <input type="text" id="productCode" placeholder="كود المنتج">
+          </div>
+          <div class="form-group">
+            <label>الباركود</label>
+            <input type="text" id="productBarcode" placeholder="باركود المنتج">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>الفئة</label>
+          <select id="productCategory">
+            <option value="">اختر الفئة</option>
+            <option value="مواد غذائية">مواد غذائية</option>
+            <option value="مشروبات">مشروبات</option>
+            <option value="مخبوزات">مخبوزات</option>
+            <option value="ألبان">ألبان</option>
+            <option value="خضار وفاكهة">خضار وفاكهة</option>
+            <option value="منتجات منزلية">منتجات منزلية</option>
+            <option value="حلويات">حلويات</option>
+            <option value="لحوم">لحوم</option>
+            <option value="مجمدات">مجمدات</option>
+            <option value="منظفات">منظفات</option>
+            <option value="عناية شخصية">عناية شخصية</option>
+            <option value="أخرى">أخرى</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>المورد</label>
+          <select id="productSupplier">
+            <option value="">اختر المورد</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>حد إعادة الطلب</label>
+          <input type="number" id="productReorderLevel" placeholder="الكمية التي عندها يتم التنبيه" min="0">
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="cancel-btn" onclick="closeProductModal()">إلغاء</button>
+          <button type="submit" class="save-product-btn" id="saveProductBtn">
+            <i class="fas fa-save"></i> حفظ المنتج
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CUSTOMER MODAL ===== -->
+<div class="modal-overlay" id="customerModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="customerModalTitle">إضافة عميل</h3>
+      <button class="modal-close" onclick="closeCustomerModal()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <form id="customerForm">
+        <div class="form-group">
+          <label>اسم العميل *</label>
+          <input type="text" id="customerFullName" placeholder="أدخل اسم العميل" required>
+        </div>
+        <div class="form-group">
+          <label>رقم الهاتف</label>
+          <input type="tel" id="customerPhoneNumber" placeholder="أدخل رقم الهاتف">
+        </div>
+        <div class="form-group">
+          <label>البريد الإلكتروني</label>
+          <input type="email" id="customerEmail" placeholder="أدخل البريد الإلكتروني">
+        </div>
+        <div class="form-group">
+          <label>العنوان</label>
+          <input type="text" id="customerAddress" placeholder="أدخل العنوان">
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="cancel-btn" onclick="closeCustomerModal()">إلغاء</button>
+          <button type="submit" class="save-product-btn">
+            <i class="fas fa-save"></i> حفظ العميل
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SUPPLIER MODAL ===== -->
+<div class="modal-overlay" id="supplierModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="supplierModalTitle">إضافة مورد</h3>
+      <button class="modal-close" onclick="closeSupplierModal()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <form id="supplierForm">
+        <div class="form-group">
+          <label>اسم المورد *</label>
+          <input type="text" id="supplierName" placeholder="أدخل اسم المورد" required>
+        </div>
+        <div class="form-group">
+          <label>رقم الهاتف</label>
+          <input type="tel" id="supplierPhone" placeholder="أدخل رقم الهاتف">
+        </div>
+        <div class="form-group">
+          <label>البريد الإلكتروني</label>
+          <input type="email" id="supplierEmail" placeholder="أدخل البريد الإلكتروني">
+        </div>
+        <div class="form-group">
+          <label>العنوان</label>
+          <input type="text" id="supplierAddress" placeholder="أدخل العنوان">
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="cancel-btn" onclick="closeSupplierModal()">إلغاء</button>
+          <button type="submit" class="save-product-btn">
+            <i class="fas fa-save"></i> حفظ المورد
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ===== EXPENSE MODAL ===== -->
+<div class="modal-overlay" id="expenseModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>إضافة مصروف</h3>
+      <button class="modal-close" onclick="closeExpenseModal()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <form id="expenseForm">
+        <div class="form-group">
+          <label>وصف المصروف *</label>
+          <input type="text" id="expenseDescription" placeholder="أدخل وصف المصروف" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>المبلغ *</label>
+            <input type="number" id="expenseAmount" placeholder="0.00" min="0" step="0.25" required>
+          </div>
+          <div class="form-group">
+            <label>الفئة</label>
+            <select id="expenseCategory">
+              <option value="إيجار">إيجار</option>
+              <option value="كهرباء">كهرباء</option>
+              <option value="مياه">مياه</option>
+              <option value="رواتب">رواتب</option>
+              <option value="صيانة">صيانة</option>
+              <option value="نقل">نقل</option>
+              <option value="أخرى">أخرى</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="cancel-btn" onclick="closeExpenseModal()">إلغاء</button>
+          <button type="submit" class="save-product-btn">
+            <i class="fas fa-save"></i> حفظ المصروف
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ===== INVOICE DETAILS MODAL ===== -->
+<div class="modal-overlay" id="invoiceModal">
+  <div class="modal invoice-modal">
+    <div class="modal-header">
+      <h3>تفاصيل الفاتورة</h3>
+      <button class="modal-close" onclick="closeInvoiceModal()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="modal-body" id="invoiceDetails">
+      <!-- Invoice details will be inserted here -->
+    </div>
+  </div>
+</div>
+
+<!-- ===== CONFIRM MODAL ===== -->
+<div class="modal-overlay" id="confirmModal">
+  <div class="modal confirm-modal">
+    <div class="modal-body">
+      <div class="confirm-icon">
+        <i class="fas fa-question-circle"></i>
+      </div>
+      <h3 id="confirmTitle">تأكيد</h3>
+      <p id="confirmMessage">هل أنت متأكد؟</p>
+      <div class="modal-actions">
+        <button class="cancel-btn" onclick="closeConfirmModal()">إلغاء</button>
+        <button class="confirm-btn" id="confirmActionBtn">تأكيد</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TOAST NOTIFICATION ===== -->
+<div class="toast" id="toast">
+  <div class="toast-icon"><i class="fas fa-check-circle"></i></div>
+  <div class="toast-content">
+    <h4 id="toastTitle">نجاح</h4>
+    <p id="toastMessage">تمت العملية بنجاح</p>
+  </div>
+  <button class="toast-close" onclick="closeToast()">
+    <i class="fas fa-times"></i>
+  </button>
+</div>
+
+<!-- ===== PRINT AREA ===== -->
+<div id="printArea"></div>
+
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-messaging-compat.js"></script>
+
+<script src="script.js"></script>
+</body>
+</html>
